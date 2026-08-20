@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 MISSÃO THÉO - Mensagem para a Base Espacial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- HEADER -->
+        <header>
+            <div class="game-title-header">
+                🚀 MISSÃO THÉO <span class="header-subtitle">| Mensagem para a Base Espacial</span>
+            </div>
+            <div class="header-controls">
+                <button class="btn-nav-small" onclick="goToScreen(1)">🏠 INÍCIO</button>
+                <button class="btn-nav-small" onclick="speakText()">🔊 OUVIR NOVAMENTE</button>
+            </div>
+        </header>
+
+        <!-- MAIN INTERACTIVE SCREENS -->
+        <main id="main-content">
+
+            <!-- TELA 1 — CAPA -->
+            <div class="screen active" id="screen-1">
+                <h1>🚀 MISSÃO THÉO</h1>
+                <h2>Mensagem para a Base Espacial</h2>
+                <p class="narrative">Uma missão para descobrir, escolher, comunicar e registrar.</p>
+                <div class="emoji-display-lg">🧑‍🚀 🛸 🪐</div>
+                <button class="btn-large btn-start-mission" onclick="nextScreen()">
+                    <span class="icon">🚀</span> COMEÇAR MISSÃO
+                </button>
+            </div>
+
+            <!-- TELA 2 — BOAS-VINDAS -->
+            <div class="screen" id="screen-2">
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"Olá, astronauta! A Base Espacial precisa da sua ajuda.<br>Você está pronto para uma missão?"</p>
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="nextScreen()"><span class="icon">🚀</span> VAMOS!</button>
+                    <button class="btn-large" onclick="speakText()"><span class="icon">🔄</span> QUERO OUVIR DE NOVO</button>
+                </div>
+            </div>
+
+            <!-- TELA 3 — COMO FUNCIONA -->
+            <div class="screen" id="screen-3">
+                <h2>Como você pode participar da missão:</h2>
+                <p class="narrative mb-sm">Durante a missão, você poderá escolher como se comunicar:</p>
+                <div class="grid-options mb-md">
+                    <div class="btn-nav-small btn-nav-medium">🗣️ FALAR</div>
+                    <div class="btn-nav-small btn-nav-medium">👆 ESCOLHER</div>
+                    <div class="btn-nav-small btn-nav-medium">🔤 MONTAR</div>
+                    <div class="btn-nav-small btn-nav-medium">🎨 DESENHAR</div>
+                    <div class="btn-nav-small btn-nav-medium">⌨️ DIGITAR</div>
+                    <div class="btn-nav-small btn-nav-medium">✏️ ESCREVER</div>
+                </div>
+                <p class="narrative text-cyan">Você pode escolher qualquer forma!</p>
+                <button class="btn-large" onclick="nextScreen()"><span class="icon">▶</span> CONTINUAR</button>
+            </div>
+
+            <!-- TELA 4 — PREPARAR A NAVE -->
+            <div class="screen" id="screen-4">
+                <h2>Antes de partir, escolha um equipamento:</h2>
+                <div class="card-container">
+                    <div class="card-item" onclick="selectTool('Telescópio')">
+                        <span class="card-icon">🔭</span>
+                        <span class="card-title">TELESCÓPIO</span>
+                    </div>
+                    <div class="card-item" onclick="selectTool('Tablet de Desenho')">
+                        <span class="card-icon">🎨</span>
+                        <span class="card-title">TABLET DE DESENHO</span>
+                    </div>
+                    <div class="card-item" onclick="selectTool('Letras Móveis')">
+                        <span class="card-icon">🔤</span>
+                        <span class="card-title">LETRAS MÓVEIS</span>
+                    </div>
+                </div>
+                <p id="tool-feedback" class="narrative text-yellow mt-md-h30"></p>
+                <button class="btn-large display-none" id="btn-partir" onclick="nextScreen()"><span class="icon">🚀</span> PARTIR</button>
+            </div>
+
+            <!-- TELA 5 — RECEBER A MISSÃO -->
+            <div class="screen" id="screen-5">
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"Vou contar a missão.<br>Você vai explorar um planeta.<br>Depois, vai enviar uma informação para a Base."</p>
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="nextScreen()"><span class="icon">👍</span> ENTENDI</button>
+                    <button class="btn-large" onclick="speakText()"><span class="icon">🔄</span> OUVIR DE NOVO</button>
+                </div>
+            </div>
+
+            <!-- TELA 6 — VIAGEM ESPACIAL -->
+            <div class="screen" id="screen-6">
+                <div class="emoji-display-xl">🚀 ✨ 🪐</div>
+                <h2>Viajando pelo Espaço...</h2>
+                <p class="narrative">Preparar para pousar no planeta da missão...</p>
+                <button class="btn-large" onclick="nextScreen()"><span class="icon">🛬</span> POUSAR</button>
+            </div>
+
+            <!-- TELA 7 — PLANETA DA MISSÃO -->
+            <div class="screen" id="screen-7">
+                <h2>Há três objetos no planeta. Escolha um para investigar:</h2>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="selectObject('PEDRA', '🪨')"><span class="icon">🪨</span> PEDRA</button>
+                    <button class="btn-large" onclick="selectObject('ESTRELA', '⭐')"><span class="icon">⭐</span> ESTRELA</button>
+                    <button class="btn-large" onclick="selectObject('FOGUETE', '🚀')"><span class="icon">🚀</span> FOGUETE</button>
+                </div>
+            </div>
+
+            <!-- TELA 8 — OBJETO ESCOLHIDO -->
+            <div class="screen" id="screen-8">
+                <h2>Você encontrou: <span id="obj-chosen-title">[OBJETO]</span></h2>
+                <p class="narrative">Como podemos contar isso para a Base?</p>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="chooseWay('falar')"><span class="icon">🗣️</span> FALAR</button>
+                    <button class="btn-large" onclick="chooseWay('montar')"><span class="icon">🔤</span> MONTAR</button>
+                    <button class="btn-large" onclick="chooseWay('digitar')"><span class="icon">⌨️</span> DIGITAR</button>
+                    <button class="btn-large" onclick="chooseWay('escrever')"><span class="icon">✏️</span> ESCREVER</button>
+                    <button class="btn-large" onclick="chooseWay('desenhar')"><span class="icon">🎨</span> DESENHAR</button>
+                </div>
+            </div>
+
+            <!-- TELA 9 — MONTANDO A PALAVRA -->
+            <div class="screen" id="screen-9">
+                <h2>A palavra do objeto é:</h2>
+                <div id="word-display">
+                    PEDRA
+                </div>
+                <p class="narrative">Vamos descobrir quais letras formam esta palavra!</p>
+                <button class="btn-large" onclick="nextScreen()"><span class="icon">▶</span> CONTINUAR</button>
+            </div>
+
+            <!-- TELA 10 — ESCOLHA DA FORMA DE REGISTRO -->
+            <div class="screen" id="screen-10">
+                <h2>Agora você pode escolher como enviar a informação:</h2>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="goToScreen(11)"><span class="icon">✏️</span> ESCREVER</button>
+                    <button class="btn-large" onclick="goToScreen(12)"><span class="icon">🔤</span> LETRAS</button>
+                    <button class="btn-large" onclick="goToScreen(13)"><span class="icon">⌨️</span> DIGITAR</button>
+                    <button class="btn-large" onclick="goToScreen(14)"><span class="icon">🗣️</span> FALAR</button>
+                </div>
+                <p class="narrative text-yellow mt-md-h30">Você escolhe a melhor opção para você!</p>
+            </div>
+
+            <!-- TELA 11 — SE ESCOLHER ESCREVER -->
+            <div class="screen" id="screen-11">
+                <h2>Você quer tentar escrever?</h2>
+                <p class="narrative">Escreva apenas se você quiser. Está tudo bem escolher outro jeito!</p>
+                <div class="canvas-area">
+                    [ Área de Escrita Livre - Papel Digital Espaçoso ]
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="goToScreen(18)"><span class="icon">✅</span> PRONTO / ENVIAR</button>
+                    <button class="btn-large" onclick="goToScreen(10)"><span class="icon">🔄</span> OUTRO JEITO</button>
+                </div>
+            </div>
+
+            <!-- TELA 12 — SE ESCOLHER LETRAS -->
+            <div class="screen" id="screen-12">
+                <h2>Monte a palavra usando as letras móveis:</h2>
+                <div id="movable-letters-box">
+                    <!-- Populado dinamicamente via JS -->
+                </div>
+                <button class="btn-large" onclick="goToScreen(18)"><span class="icon">🚀</span> ENVIAR</button>
+            </div>
+
+            <!-- TELA 13 — SE ESCOLHER DIGITAR -->
+            <div class="screen" id="screen-13">
+                <h2>Painel do Computador Espacial</h2>
+                <p class="narrative">Digite uma palavra para a Base:</p>
+                <input type="text" id="typed-text" class="input-space-text" placeholder="Digite aqui...">
+                <div class="keyboard-sim">
+                    <button class="key-btn" onclick="addChar('E')">E</button>
+                    <button class="key-btn" onclick="addChar('S')">S</button>
+                    <button class="key-btn" onclick="addChar('T')">T</button>
+                    <button class="key-btn" onclick="addChar('R')">R</button>
+                    <button class="key-btn" onclick="addChar('L')">L</button>
+                    <button class="key-btn" onclick="addChar('A')">A</button>
+                    <button class="key-btn" onclick="addChar('P')">P</button>
+                    <button class="key-btn" onclick="addChar('D')">D</button>
+                    <button class="key-btn" onclick="addChar('F')">F</button>
+                    <button class="key-btn" onclick="addChar('O')">O</button>
+                    <button class="key-btn" onclick="addChar('G')">G</button>
+                    <button class="key-btn" onclick="addChar('U')">U</button>
+                </div>
+                <button class="btn-large" onclick="goToScreen(18)"><span class="icon">🛰️</span> ENVIAR MENSAGEM</button>
+            </div>
+
+            <!-- TELA 14 — SE ESCOLHER FALAR -->
+            <div class="screen" id="screen-14">
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"Conte para o Astro-Bot o que você encontrou no planeta!"</p>
+                </div>
+                <div class="emoji-display-mic">🎙️ 💬</div>
+                <p class="narrative text-yellow">O profissional pode ouvir e registrar sua fala!</p>
+                <button class="btn-large" onclick="goToScreen(18)"><span class="icon">✅</span> INFORMAÇÃO RECEBIDA</button>
+            </div>
+
+            <!-- TELA 15 — PROBLEMA NA NAVE -->
+            <div class="screen" id="screen-15">
+                <div class="astro-bot-box border-yellow">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"A mensagem não apareceu na tela.<br>Podemos tentar de outro jeito!"</p>
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="goToScreen(10)"><span class="icon">🔄</span> TENTAR NOVAMENTE</button>
+                    <button class="btn-large" onclick="goToScreen(12)"><span class="icon">🔤</span> USAR LETRAS</button>
+                    <button class="btn-large" onclick="goToScreen(13)"><span class="icon">⌨️</span> DIGITAR</button>
+                    <button class="btn-large" onclick="goToScreen(17)"><span class="icon">🤝</span> PEDIR AJUDA</button>
+                </div>
+            </div>
+
+            <!-- TELA 16 — NOVA MISSÃO -->
+            <div class="screen" id="screen-16">
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"Precisamos enviar uma última mensagem para a Base.<br>Escolha uma frase:"</p>
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="goToScreen(18)">"EU VI UMA ESTRELA."</button>
+                    <button class="btn-large" onclick="goToScreen(18)">"EU VI UM FOGUETE."</button>
+                    <button class="btn-large" onclick="goToScreen(18)">"EU VI UMA PEDRA."</button>
+                    <button class="btn-large btn-border-yellow" onclick="goToScreen(17)">✨ CRIAR MINHA MENSAGEM</button>
+                </div>
+            </div>
+
+            <!-- TELA 17 — CRIAR MINHA MENSAGEM -->
+            <div class="screen" id="screen-17">
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"O que você quer contar para a Base?<br>Pode falar primeiro e depois escolher como registrar!"</p>
+                </div>
+                <div class="grid-options">
+                    <button class="btn-large" onclick="goToScreen(11)"><span class="icon">✏️</span> ESCREVER</button>
+                    <button class="btn-large" onclick="goToScreen(12)"><span class="icon">🔤</span> MONTAR</button>
+                    <button class="btn-large" onclick="goToScreen(13)"><span class="icon">⌨️</span> DIGITAR</button>
+                    <button class="btn-large" onclick="goToScreen(14)"><span class="icon">🗣️</span> EU VOU FALAR</button>
+                </div>
+            </div>
+
+            <!-- TELA 18 — MENSAGEM ENVIADA -->
+            <div class="screen" id="screen-18">
+                <div class="emoji-display-lg">📡 🌌 ✨</div>
+                <h1>MENSAGEM ENVIADA!</h1>
+                <div class="astro-bot-box">
+                    <div class="astro-bot-avatar">🤖</div>
+                    <p class="astro-bot-text">"A Base Espacial recebeu a sua ideia com sucesso!"</p>
+                </div>
+                <button class="btn-large" onclick="goToScreen(19)"><span class="icon">🛸</span> VOLTAR PARA A BASE</button>
+            </div>
+
+            <!-- TELA 19 — VOLTA PARA A BASE -->
+            <div class="screen" id="screen-19">
+                <div class="emoji-display-xl">🚀 🛬 🏠</div>
+                <h1>MISSÃO CONCLUÍDA!</h1>
+                <p class="narrative">O foguete retornou em segurança para o centro de comando.</p>
+                <button class="btn-large" onclick="goToScreen(20)"><span class="icon">🌟</span> RECONHECIMENTO</button>
+            </div>
+
+            <!-- TELA 20 — RECONHECIMENTO -->
+            <div class="screen" id="screen-20">
+                <h2>Na missão espacial, cada estratégia ajuda a comunicar!</h2>
+                <div class="grid-options mb-md">
+                    <button class="btn-large"><span class="icon">🌟</span> EU CONSEGUI</button>
+                    <button class="btn-large"><span class="icon">🔄</span> EU TENTEI DE OUTRO JEITO</button>
+                    <button class="btn-large"><span class="icon">🤝</span> EU PEDI AJUDA</button>
+                </div>
+                <button class="btn-large btn-purple" onclick="goToScreen(21)"><span class="icon">📜</span> CERTIFICADO DE ASTRONAUTA</button>
+            </div>
+
+            <!-- TELA 21 — CERTIFICADO -->
+            <div class="screen" id="screen-21">
+                <div class="certificate-box">
+                    <h2>📜 CERTIFICADO DE ASTRONAUTA</h2>
+                    <h1 class="cert-title-h1">MISSÃO THÉO</h1>
+                    <p class="cert-body-text">Você participou com sucesso de uma missão espacial e encontrou maneiras incríveis de comunicar suas ideias!</p>
+                    <div class="cert-fields-wrapper">
+                        <div>Nome: <span class="cert-field">Comandante Théo</span></div>
+                        <div>Data: <span class="cert-field">____/____/2026</span></div>
+                    </div>
+                </div>
+                <button class="btn-large btn-cert-replay" onclick="goToScreen(1)"><span class="icon">🔄</span> JOGAR NOVAMENTE</button>
+            </div>
+
+        </main>
+
+        <!-- FOOTER & PSYCHOPEDAGOGICAL MEDIATION GUIDE -->
+        <footer>
+            <div class="pedagogical-note" id="pedagogical-guide">
+                <strong>💡 MEDIAÇÃO PSICOPEDAGÓGICA:</strong> <span id="guide-text">Não pressione a criança para escrever. Se houver recusa, ofereça outra forma de participação e valorize a estratégia escolhida.</span>
+            </div>
+            <div class="nav-footer-btns">
+                <button class="btn-nav-small" onclick="prevScreen()">◀ VOLTAR</button>
+                <button class="btn-nav-small" onclick="nextScreen()">▶ CONTINUAR</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- INTERACTIVE GAME LOGIC -->
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 21;
+        let selectedObject = 'PEDRA';
+
+        const mediationNotes = {
+            1: "Capa do jogo. Permita que a criança explore a tela e aperte o botão inicial.",
+            2: "Acolhimento. Deixe a criança decidir se quer seguir em frente ou ouvir novamente.",
+            3: "Apresentação de possibilidades. Reforce que qualquer forma de comunicação é válida.",
+            4: "Escolha de equipamento. Não há escolha errada. Promova o sentimento de autonomia.",
+            5: "Apresentação da missão pelo Astro-Bot. Mantenha o tom calmo e encorajador.",
+            6: "Animação de transição. Crie suspense e entusiasmo lúdico.",
+            7: "Exploração do planeta. Deixe a criança selecionar o objeto de seu maior interesse.",
+            8: "Questionamento funcional. 'Como podemos contar isso?' Dê foco à função da comunicação.",
+            9: "Consciência fonológica e letras. Apresente como descoberta, nunca como teste ou prova.",
+            10: "Incentivo à autonomia no registro. Respeite totalmente a escolha da criança.",
+            11: "Escrita livre sem pressão. Se houver recusa, imediatamente ofereça 'Outro Jeito'.",
+            12: "Montagem com letras móveis. Excelente alternativa para desonerar a motricidade fina.",
+            13: "Digitação no painel. Apresenta o registro sob uma ótica tecnológica e funcional.",
+            14: "Expressão oral. O profissional valida a fala e atua como escriba se necessário.",
+            15: "Manejando a frustração. Mostra que falhas no sistema são normais e há sempre alternativas.",
+            16: "Escolha de frases. Permite leitura e escolha com baixo custo de produção.",
+            17: "Criação de mensagem própria. Apoie a criança a formular a ideia oralmente antes de registrar.",
+            18: "Reforço positivo funcional. 'A Base recebeu sua ideia!' Celebre o envio.",
+            19: "Conclusão bem-sucedida. Fortalece o sentimento de competência.",
+            20: "Autoavaliação e reconhecimento. Valorize a tentativa, a flexibilidade e o pedido de ajuda.",
+            21: "Certificado final. Validação pública das conquistas e estratégias do Comandante Théo."
+        };
+
+        function updateScreen() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const activeScreen = document.getElementById(`screen-${currentScreen}`);
+            if (activeScreen) activeScreen.classList.add('active');
+
+            // Update Psychopedagogical Mediation Text
+            document.getElementById('guide-text').innerText = mediationNotes[currentScreen] || "Valorize cada iniciativa de comunicação da criança.";
+        }
+
+        function goToScreen(screenNum) {
+            currentScreen = screenNum;
+            updateScreen();
+        }
+
+        function nextScreen() {
+            if (currentScreen < totalScreens) {
+                currentScreen++;
+                updateScreen();
+            }
+        }
+
+        function prevScreen() {
+            if (currentScreen > 1) {
+                currentScreen--;
+                updateScreen();
+            }
+        }
+
+        function selectTool(toolName) {
+            document.getElementById('tool-feedback').innerText = `Boa escolha! O(A) ${toolName} está na nave!`;
+            const btnPartir = document.getElementById('btn-partir');
+            btnPartir.style.display = 'flex';
+            btnPartir.classList.remove('display-none');
+        }
+
+        function selectObject(objName, icon) {
+            selectedObject = objName;
+            const titleElem = document.getElementById('obj-chosen-title');
+            if (titleElem) titleElem.innerText = `${icon} ${objName}`;
+            
+            const wordDisplayElem = document.getElementById('word-display');
+            if (wordDisplayElem) wordDisplayElem.innerText = objName;
+            
+            goToScreen(8);
+        }
+
+        function chooseWay(way) {
+            if (way === 'montar') {
+                goToScreen(9);
+            } else {
+                goToScreen(10);
+            }
+        }
+
+        function addChar(char) {
+            const input = document.getElementById('typed-text');
+            if (input) input.value += char;
+        }
+
+        function speakText() {
+            // Suporte para sintetizador de voz (TTS) do navegador
+            if ('speechSynthesis' in window) {
+                const activeScreen = document.querySelector('.screen.active');
+                if (activeScreen) {
+                    const textToSpeak = activeScreen.innerText;
+                    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                    utterance.lang = 'pt-BR';
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
